@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MamaNourish | Pregnancy Wellness Meal Planner</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="MamaNourish home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-leaf"></span>
+          <span class="mark-dot"></span>
+        </span>
+        <span>
+          <strong>MamaNourish</strong>
+          <small>Gentle nutrition for motherhood</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#planner">Planner</a>
+        <a href="#wellness">Wellness</a>
+        <a href="#recipes">Recipes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Pregnancy meal planning made gentle</p>
+          <h1>Nourishing meals for every trimester.</h1>
+          <p class="hero-text">
+            A warm, friendly planner that helps expecting mothers choose veg or non-veg meals based on trimester, deficiencies, allergies, and food preferences.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#planner">Start my meal plan</a>
+            <a class="button soft" href="#wellness">Explore nutrients</a>
+          </div>
+          <div class="trust-row">
+            <span>Trimester aware</span>
+            <span>Veg & Non-Veg</span>
+            <span>Recipe guided</span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Meal planner preview">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Warm bowl of healthy food">
+          <div class="mini-plan">
+            <span>Today’s focus</span>
+            <strong>Iron + Folate + Protein</strong>
+            <div class="mini-dots" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="floating-note">
+            <strong>4 meals planned</strong>
+            <span>Breakfast, lunch, snack, dinner</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="wellness-strip" id="wellness" aria-label="Wellness features">
+        <article>
+          <span>01</span>
+          <h2>Personal Inputs</h2>
+          <p>Trimester, allergy, dislikes, and veg or non-veg preference shape the plan.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Deficiency Focus</h2>
+          <p>Select macros, vitamins, minerals, or pregnancy-priority nutrients.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Recipe Cards</h2>
+          <p>Each meal includes ingredients, cooking method, and matched nutrients.</p>
+        </article>
+      </section>
+
+      <section class="planner-intro" id="planner">
+        <p class="section-kicker">Interactive planner</p>
+        <h2>Create a gentle daily meal plan</h2>
+        <p>Choose the mother’s profile and deficiencies. The meal plan updates with matching meals and recipe details.</p>
+      </section>
+
+      <section class="planner-grid" aria-label="Interactive maternal meal planner">
+        <form class="planner-form" id="planner-form">
+          <div class="progress-card">
+            <div>
+              <span id="progressText">Profile started</span>
+              <strong id="progressPercent">62%</strong>
+            </div>
+            <div class="progress-track"><span id="progressFill"></span></div>
+          </div>
+
+          <div class="form-section">
+            <p class="section-kicker">Step 1</p>
+            <h3>Mother’s profile</h3>
+            <label>
+              Trimester
+              <select id="trimester">
+                <option value="first">First trimester</option>
+                <option value="second" selected>Second trimester</option>
+                <option value="third">Third trimester</option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>Food preference</legend>
+              <div class="segmented">
+                <label>
+                  <input type="radio" name="foodType" value="veg" checked>
+                  <span>Veg</span>
+                </label>
+                <label>
+                  <input type="radio" name="foodType" value="non-veg">
+                  <span>Non-Veg</span>
+                </label>
+              </div>
+            </fieldset>
+            <label>
+              Allergies or restrictions
+              <input id="allergies" type="text" placeholder="Example: peanuts, milk, egg, gluten">
+            </label>
+            <label>
+              Disliked foods
+              <input id="dislikes" type="text" placeholder="Example: spinach, paneer, fish">
+            </label>
+          </div>
+
+          <div class="form-section nutrient-panel" id="nutrients">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Step 2</p>
+                <h3>Choose nutrient deficiencies</h3>
+                <p class="field-help">Pick one or more. Meals will be selected according to these deficiency targets.</p>
+              </div>
+              <span class="selected-count" id="selectedCount">0 selected</span>
+            </div>
+            <div class="quick-actions">
+              <button class="text-button" type="button" id="selectPregnancy">Pregnancy focus</button>
+              <button class="text-button light" type="button" id="clearNutrients">Clear all</button>
+            </div>
+            <div class="nutrient-toolbar">
+              <button type="button" class="chip active" data-group="all">All</button>
+              <button type="button" class="chip" data-group="macro">Macros</button>
+              <button type="button" class="chip" data-group="vitamin">Vitamins</button>
+              <button type="button" class="chip" data-group="mineral">Minerals</button>
+              <button type="button" class="chip" data-group="pregnancy">Pregnancy key</button>
+            </div>
+            <div class="nutrient-list" id="nutrientList" aria-label="Nutrient deficiency choices"></div>
+          </div>
+
+          <button class="button primary wide" type="submit">Generate according to selected deficiencies</button>
+          <p class="safety-note">MamaNourish is a planning assistant. Pregnant users should confirm deficiencies, supplements, allergies, and medical conditions with a doctor or registered dietitian.</p>
+        </form>
+
+        <aside class="results" aria-live="polite">
+          <div class="results-header">
+            <div>
+              <p class="section-kicker">Generated day</p>
+              <h2 id="resultsTitle">Balanced second-trimester veg plan</h2>
+            </div>
+            <span class="score" id="matchScore">0 matches</span>
+          </div>
+          <div class="coverage" id="coverage"></div>
+          <div class="insight-panel" id="insightPanel"></div>
+          <div class="meal-list" id="mealList"></div>
+        </aside>
+      </section>
+
+      <section class="nutrient-board">
+        <div>
+          <p class="section-kicker">Nutrient coverage</p>
+          <h2>Macros, vitamins, and minerals in one calm planner.</h2>
+          <p>The current prototype supports broad nutrient selection. Later, this can connect to a verified nutrition database and AI meal generator.</p>
+        </div>
+        <div class="nutrient-stats">
+          <span><strong>7</strong> macro targets</span>
+          <span><strong>13</strong> vitamin targets</span>
+          <span><strong>14</strong> mineral targets</span>
+          <span><strong>12</strong> pregnancy-priority targets</span>
+        </div>
+      </section>
+
+      <section class="recipe-focus" id="recipes">
+        <div>
+          <p class="section-kicker">Recipe detail</p>
+          <h2>Tap a meal to view the recipe</h2>
+          <p>Pregnant users can see ingredients, cooking steps, and nutrient matches without feeling overwhelmed.</p>
+        </div>
+        <div class="recipe-preview" id="recipePreview"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>MamaNourish</strong>
+      <p>Educational prototype for maternal meal planning. Clinical recommendations should be reviewed by qualified healthcare professionals.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
